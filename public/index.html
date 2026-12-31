@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anomaly Watch</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Anomaly Watch</h1><span id="machine"></span>
+  <span class="link" id="link" role="status">Connecting</span>
+</header>
+<main>
+  <section class="verdict" aria-live="polite"><h2 id="verdict">Listening to your Mac</h2><p id="why">Collecting the first readings.</p></section>
+
+  <section class="recorder" aria-label="Live recording">
+    <div class="bar">
+      <div class="seg" id="span" role="group" aria-label="Time shown"><button data-s="60">1 min</button><button data-s="300" class="on">5 min</button><button data-s="1800">30 min</button></div>
+      <button id="live" hidden>Back to live</button>
+      <label class="sens">Alert me on <input type="range" id="limit" min="2" max="8" step="0.5"> <output id="limitText"></output></label>
+    </div>
+    <div class="strip"><div id="names"></div><canvas id="chart" tabindex="0" aria-label="Five signals on one timeline. Use the left and right arrow keys to read values."></canvas></div>
+    <p class="key"><i class="k-line"></i>reading <i class="k-band"></i>usual range <i class="k-odd"></i>unusual</p>
+  </section>
+
+  <div class="cols">
+    <section><div class="head"><h3>Incidents</h3><button class="quiet" id="clear">Clear finished</button></div><ol id="incidents"></ol></section>
+    <section><div class="head"><h3>Busiest apps</h3><div class="seg" id="sort"><button data-k="cpu" class="on">Processor</button><button data-k="mem">Memory</button></div></div><table id="apps"><tbody></tbody></table>
+      <h3 class="gap">Cores</h3><div id="cores"></div></section>
+    <section><h3>This Mac</h3><dl id="facts"></dl>
+      <button id="awake" aria-pressed="false">Keep awake</button> <a class="btn" href="/api/readings.csv">Download readings</a>
+      <h3 class="gap">Test the detector</h3><div id="tests"><button data-k="cpu">Load processor</button><button data-k="mem">Fill memory</button><button data-k="disk">Write to disk</button><button data-k="net">Fake download</button><button data-k="lat">Fake lag</button></div>
+      <p class="note">Each test lasts 8 seconds. The first three put real load on your Mac; the fakes only change the reading.</p></section>
+  </div>
+</main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
